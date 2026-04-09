@@ -1,0 +1,1003 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- Geometrie ---
+\usepackage[landscape, left=1.5cm, right=1.5cm, top=2.5cm, bottom=1.5cm, headheight=30pt]{geometry}
+
+% Packages
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{tikz}
+\usepackage{longtable}
+\usetikzlibrary{shapes.multipart, positioning, arrows.meta, shapes.geometric, calc}
+
+% Paket für Code-Listings (für Aufgabe 3)
+\usepackage{listings}
+
+% Style für den Java Code
+\lstset{
+	language=Java,
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{blue}\bfseries,
+	commentstyle=\color{green!50!black}\itshape,
+	stringstyle=\color{red},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	stepnumber=1,
+	frame=single,
+	breaklines=true,
+	showstringspaces=false,
+	tabsize=4
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% --- Header/Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Modellierung \\ Sommersemester 2026}
+\fancyhead[C]{Stefan Mallaun}
+% \fancyhead[R]{\includegraphics[height=0.8cm]{tu_wien_logo}} % Logo auskommentiert, falls nicht vorhanden
+\fancyfoot[C]{\thepage}
+
+% Section formatting
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% Globale TikZ Styles
+\tikzset{
+	obj/.style={
+		draw, 
+		rectangle, 
+		minimum width=1.2cm, 
+		minimum height=0.6cm, 
+		align=center,
+		fill=white
+	},
+	lbl/.style={
+		font=\scriptsize,
+		inner sep=2pt
+	},
+	classbox/.style={
+		draw, 
+		rectangle, 
+		minimum width=1.5cm, 
+		minimum height=0.8cm, 
+		align=center,
+		fill=gray!10,
+		font=\bfseries
+	},
+	umlclass/.style={
+		draw, 
+		rectangle split, 
+		rectangle split parts=2, 
+		rectangle split part fill={white, white},
+		align=center,
+		font=\bfseries,
+		minimum width=2.5cm,
+		minimum height=1.2cm
+	},
+	umlclass3/.style={ % Style für Aufgabe 3 (3 Parts)
+		draw, 
+		rectangle split, 
+		rectangle split parts=3, 
+		rectangle split part fill={gray!15, white, white},
+		align=left,
+		font=\small,
+		minimum width=3.5cm
+	},
+	umlenum/.style={ % Style für Enum in Aufgabe 3
+		draw, 
+		rectangle split, 
+		rectangle split parts=2, 
+		rectangle split part fill={gray!15, white},
+		align=center,
+		font=\small,
+		minimum width=3cm
+	}
+}
+
+\begin{document}
+	
+	% --- Aufgabenstellung Text Aufgabe 1 ---
+	\noindent\textbf{\Large Aufgabe 1: Objektdiagramm}\\[0.3cm]
+	Entwerfen Sie zwei Klassendiagramme, zu denen nachfolgende Objektdiagramme konform sind. Wählen Sie die
+	Multiplizitäten an den Assoziationsenden möglichst genau. Sie können davon ausgehen, dass diese Objektdia\-gramme 
+	die minimal und die maximal mögliche Anzahl an Beziehungen mit Objekten einer anderen Klasse
+	darstellen. Der Name jeder Beziehung ist im Klassendiagramm eindeutig (es sollen also keine Beziehungen
+	denselben Namen haben). Weiters sollen mögliche Generalisierungen bzw. XOR-Beziehungen erkannt werden.
+	\vspace{0.8cm}
+	
+	% ==========================================
+	% AUFGABE 1 & LÖSUNG 1
+	% ==========================================
+	\noindent
+	\begin{minipage}[t]{0.55\textwidth}
+		\textbf{\large \textbullet~ Objektdiagramm 1:} \\[0.3cm]
+		\begin{tikzpicture}[scale=0.85, transform shape, baseline=(current bounding box.north)]
+			% Linke Spalte (A)
+			\node[obj] (A1) at (0, 0) {\underline{:A}};
+			\node[obj] (A2) at (0, -1.5) {\underline{:A}};
+			\node[obj] (A3) at (0, -3) {\underline{:A}};
+			
+			% Spalte 2 (B)
+			\node[obj] (B1) at (2.5, -0.5) {\underline{:B}};
+			\node[obj] (B2) at (2.5, -2.5) {\underline{:B}};
+			\node[obj] (B3) at (2.5, -4.5) {\underline{:B}};
+			
+			% Spalte 3 (C)
+			\node[obj] (C1) at (5, -1) {\underline{:C}};
+			\node[obj] (C2) at (5, -3) {\underline{:C}};
+			\node[obj] (C3) at (5, -4.5) {\underline{:C}};
+			
+			% Spalte 4 (D)
+			\node[obj] (D1) at (8, -0.2) {\underline{:D}};
+			\node[obj] (D2) at (8, -1.8) {\underline{:D}};
+			\node[obj] (D3) at (8, -3) {\underline{:D}};
+			\node[obj] (D4) at (8, -4.5) {\underline{:D}};
+			
+			% Spalte 5 (E)
+			\node[obj] (E1) at (10.5, -1.8) {\underline{:E}};
+			\node[obj] (E2) at (10.5, -4.5) {\underline{:E}};
+			
+			% Verbindungen für Diagramm 1
+			\draw (A2.east) -- (B1.west);
+			\draw (A3.east) -- node[lbl, below, pos=0.3]{x} (B1.south west);
+			
+			\draw (B1.east) -- node[lbl, above, pos=0.2]{y} node[lbl, above, pos=0.8]{+} (C1.north west);
+			\draw (B1.south east) -- node[lbl, below, pos=0.2]{y} node[lbl, above, pos=0.8]{+} (C2.north west);
+			
+			\draw (C1.east) -- node[lbl, above]{m} (D1.west);
+			\draw (C1.south east) -- node[lbl, above]{m} (D2.west);
+			\draw (C2.east) -- node[lbl, above]{m} (D3.west);
+			
+			\draw (D2.east) -- node[lbl, above]{m} (E1.west);
+			
+			\draw (B3.east) -- node[lbl, above, pos=0.2]{y} node[lbl, above, pos=0.8]{+} (C3.west);
+			\draw (D4.east) -- node[lbl, above]{m} (E2.west);
+			
+		\end{tikzpicture}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{0.42\textwidth}
+		\textbf{\large Lösung 1:} \\[0.3cm]
+		\begin{tikzpicture}[scale=0.9, transform shape, >=stealth, baseline=(current bounding box.north)]
+			% Klassen
+			\node[classbox] (D) at (4, 4) {D};
+			\node[classbox] (C) at (2, 2) {C};
+			\node[classbox] (E) at (6, 2) {E};
+			\node[classbox] (B) at (2, 0) {B};
+			\node[classbox] (A) at (-1, 0) {A};
+			
+			% Generalisierung (Subklassen zeigen mit leerem Pfeil auf Superklasse)
+			\draw[-{Triangle[open, fill=white, scale=1.3]}] (C) -- (D);
+			\draw[-{Triangle[open, fill=white, scale=1.3]}] (E) -- (D);
+			
+			% Assoziationen mit Multiplizitäten
+			\draw (A) -- node[above]{\small x} 
+			node[pos=0.15, below]{\scriptsize 0..2} 
+			node[pos=0.85, below]{\scriptsize 0..1} (B);
+			
+			\draw (B) -- node[right]{\small y} 
+			node[pos=0.15, left]{\scriptsize 1} 
+			node[pos=0.85, left]{\scriptsize 0..2} (C);
+			
+			% Selbstassoziation m auf D
+			\draw (D.north east) .. controls ++(1.5,1.5) and ++(-1.5,1.5) .. (D.north west) 
+			node[midway, above]{\small m}
+			node[pos=0.05, right]{\scriptsize 0..1}
+			node[pos=0.95, left]{\scriptsize 0..2};
+		\end{tikzpicture}
+	\end{minipage}
+	
+	\vspace{1.5cm}
+	
+	% ==========================================
+	% AUFGABE 2 & LÖSUNG 2
+	% ==========================================
+	\noindent
+	\begin{minipage}[t]{0.38\textwidth}
+		\textbf{\large \textbullet~ Objektdiagramm 2:} \\[0.3cm]
+	
+		
+		\includegraphics[width=\linewidth]{Diagramme/2.2}
+		
+		\label{fig:2}
+	
+	
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{1\textwidth}
+		\textbf{\large Lösung 2:} \\[0.3cm]
+		\begin{tikzpicture}[
+			scale=0.85, transform shape,
+			class/.style={draw, thick, minimum width=1.5cm, minimum height=1cm, align=center, font=\sffamily\bfseries},
+			>={Stealth[length=2.5mm, width=1.5mm]}
+			]
+			% Knoten (Klassen) platzieren
+			\node[class] (A) at (0, 0) {A};
+			\node[class] (B) at (4, 0) {B};
+			\node[class] (C) at (8, 2) {C};
+			\node[class] (D) at (8, -2) {D};
+			\node[class] (E) at (12, -2) {E};
+			
+			% 1. Reflexive Assoziation an A (x)
+			\draw[->, thick] (A.north) -- ++(0, 1.2) -| node[pos=0.25, above] {x} (A.west);
+			% Rollen und Multiplizitäten Quellseite (z)
+			\node[above right=0.02cm and 0.05cm of A.north] {1};
+			\node[above left=0.02cm and 0.05cm of A.north] {z};
+			% Rollen und Multiplizitäten Zielseite (y)
+			\node[below left=0.05cm and 0.02cm of A.west] {0..2};
+			\node[above left=0.05cm and 0.02cm of A.west] {y};
+			
+			% 2. Assoziation m (A zu B)
+			\draw[thick] (A.east) -- node[midway, above] {m}
+			node[pos=0.2, above] {0..2}
+			node[pos=0.9, above] {1} (B.west);
+			
+			% 3. Assoziation n (B zu C)
+			% Die 0..2 am C-Ende wird zu 1..2 wegen der XOR-Regel!
+			\draw[thick] (B.east) -- coordinate[pos=0.3] (xor1) 
+			node[midway, above left, xshift=-0.1cm] {n}
+			node[pos=0.1, above] {0..1}
+			node[pos=0.75, above] {1..2} (C.west);
+			
+			% 4. Assoziation p (B zu D)
+			% Die 0..1 am D-Ende wird zur reinen 1 wegen der XOR-Regel!
+			\draw[thick] (B.east) -- coordinate[pos=0.3] (xor2) 
+			node[midway, below left, xshift=-0.1cm] {p}
+			node[pos=0.2, below] {0..2}
+			node[pos=0.9, below] {1} (D.west);
+			
+			% 5. Assoziation o (D zu E)
+			\draw[thick] (D.east) -- node[midway, above] {o}
+			node[pos=0.2, above] {0..1}
+			node[pos=0.9, above] {1} (E.west);
+			
+			% --- Das saubere XOR Constraint ---
+			\draw[dashed, thick] (xor1) to[bend left=25] node[right=0.1cm, font=\sffamily] {\{xor\}} (xor2);
+			
+		\end{tikzpicture}
+	\end{minipage}
+	\vspace{3cm}
+	
+	
+	% --- Aufgabenstellung Text Aufgabe 2 ---
+	\noindent\underline{\textbf{\Large Aufgabe 2: Vergleich von Klassendiagrammausschnitten}}\\[0.3cm]
+	Erklären Sie den Unterschied zwischen folgenden Klassendiagrammausschnitten:
+	\vspace{0.8cm}
+	
+	
+	% ==========================================
+	% ZEILE (1)
+	% ==========================================
+	\begin{center}
+		\begin{tikzpicture}[>=stealth, scale=0.95, transform shape]
+			\node at (-1, 0) {(1)};
+			
+			% Linkes Bild (Aggregation)
+			\node[umlclass] (bib1) at (2, 0) {Bibliothek\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (buch1) at (6.5, 0) {Buch\nodepart{two}\rule{0pt}{0.4cm}};
+			
+			\draw[{Diamond[open, length=4mm, width=3mm]}-] (bib1.east) -- 
+			node[pos=0.15, below]{\scriptsize *} 
+			node[pos=0.85, below]{\scriptsize *} (buch1.west);
+			
+			% Rechtes Bild (Komposition)
+			\node[umlclass] (bib2) at (11, 0) {Bibliothek\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (buch2) at (15.5, 0) {Buch\nodepart{two}\rule{0pt}{0.4cm}};
+			
+			\draw[{Diamond[fill=black, length=4mm, width=3mm]}-] (bib2.east) -- 
+			node[pos=0.15, below]{\scriptsize 1} 
+			node[pos=0.85, below]{\scriptsize *} (buch2.west);
+		\end{tikzpicture}
+	\end{center}
+	
+	% Lösungsfeld 1
+	\vspace{0.2cm}
+	\noindent\textbf{Erklärung (1): Schwache Aggregation (Links): Dies bedeutet, dass beide Elemente eigenständig "überleben" können. Das heißt, ein Buch kann genau so gut ohne Bibliothek leben und eine Bibliothek kann ohne Bücher leben. Bei Löschung von Bibliothek existiert Buch weiter. Starke Aggregation (Rechts): Hier kann das Buch nicht ohne die Bibliothek existieren. Wenn man Bibliothek löscht wird auch das Buch gelöscht.} \\[0.4cm]
+	
+	\vspace{1.5cm}
+	
+	% ==========================================
+	% ZEILE (2)
+	% ==========================================
+	\begin{center}
+		\begin{tikzpicture}[>=stealth, scale=0.95, transform shape]
+			\node at (-1, 0) {(2)};
+			
+			% Linkes Bild (Ternäre Assoziation)
+			\node[umlclass] (schaus1) at (1.5, 0) {SchauspielerIn\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (film1) at (7, 0) {Film\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[diamond, draw, minimum size=0.8cm] (dia) at (4.25, -1.5) {};
+			\node[umlclass] (rolle1) at (4.25, -3.5) {Rolle\nodepart{two}\rule{0pt}{0.4cm}};
+			
+			\draw (schaus1.south) -- node[pos=0.7, left=0.1cm]{\scriptsize 0..1} (dia.north west);
+			\draw (film1.south) -- node[pos=0.7, right=0.1cm]{\scriptsize *} (dia.north east);
+			\draw (dia.south) -- node[pos=0.3, right]{\scriptsize *} (rolle1.north);
+			
+			% Rechtes Bild (Assoziationsklasse)
+			\node[umlclass] (schaus2) at (10.5, 0) {SchauspielerIn\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (film2) at (15.5, 0) {Film\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (rolle2) at (13, -3) {Rolle\nodepart{two}\rule{0pt}{0.4cm}};
+			
+			\draw (schaus2.east) -- 
+			node[pos=0.05, below]{\scriptsize *} 
+			node[pos=0.95, below]{\scriptsize *} coordinate (mid2) (film2.west);
+			\draw[dashed] (mid2) -- (rolle2.north);
+		\end{tikzpicture}
+	\end{center}
+	
+	% Lösungsfeld 2
+	\vspace{0.2cm}
+	\noindent\textbf{Erklärung (2): Hier wird zwischen einer Assoziationsklasse und einer N'ären Verbindung unterschieden. Links mit der n-ären Assoziation kann ein Schauspieler mehrere verschiedene Rollen spielen. Die Assoziationsklasse heißt, dass das Paar aus Schauspielern und Film einen eindeutigen Schlüssel bildet. D.h. ein Schauspieler kann in einem bestimmten Film genau eine einzige Rolle haben. } \\[0.4cm]
+	
+	
+	\vspace{1.0cm}
+	
+	% ==========================================
+	% ZEILE (3)
+	% ==========================================
+	\begin{center}
+		\begin{tikzpicture}[>=stealth, scale=0.95, transform shape]
+			\node at (-1, 0) {(3)};
+			
+			% Linkes Bild (Zwei binäre Assoziationen)
+			\node[umlclass] (filiale1) at (1.5, 0) {Filiale\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (zulief1) at (7, 0) {Zulieferer\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (vertrag1) at (4.25, -3.5) {Vertrag\nodepart{two}\rule{0pt}{0.4cm}};
+			
+			\draw (filiale1.south) -- 
+			node[pos=0.2, left=0.1cm]{\scriptsize 1} 
+			node[pos=0.8, left=0.1cm]{\scriptsize *} (vertrag1.north west);
+			\draw (zulief1.south) -- 
+			node[pos=0.2, right=0.1cm]{\scriptsize 1} 
+			node[pos=0.8, right=0.1cm]{\scriptsize *} (vertrag1.north east);
+			
+			% Rechtes Bild (Assoziationsklasse)
+			\node[umlclass] (filiale2) at (10.5, 0) {Filiale\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (zulief2) at (15.5, 0) {Zulieferer\nodepart{two}\rule{0pt}{0.4cm}};
+			\node[umlclass] (vertrag2) at (13, -3.5) {Vertrag\nodepart{two}\rule{0pt}{0.4cm}};
+			
+			\draw (filiale2.east) -- 
+			node[pos=0.05, below]{\scriptsize *} 
+			node[pos=0.95, below]{\scriptsize *} coordinate (mid3) (zulief2.west);
+			\draw[dashed] (mid3) -- (vertrag2.north);
+		\end{tikzpicture}
+	\end{center}
+	
+	% Lösungsfeld 3
+	\vspace{0.2cm}
+	\noindent\textbf{Erklärung (3): Hier wird zwischen zwei binären Assoziationen und einer Assoziationsklasse unterschieden. Bei den binären Assoziationen (links) hat der Vertrag eine eigene Identität. Man hat zwar beide FK von den Klassen drinnen, jedoch kann man dieselbe Kombination öfter eintragen. Bei der Assoziationsklasse entsteht der PK direkt aus der Kombination der FK's somit darf bei einer Filiale nur ein spezieller Zulieferer gebildet werden. } \\[0.4cm]
+	
+	
+	% ==========================================
+	% AUFGABE 3: REVERSE ENGINEERING
+	% ==========================================
+	
+	
+	% --- Aufgabenstellung Text ---
+	\noindent\underline{\textbf{\Large Aufgabe 3: Reverse Engineering}}\\[0.3cm]
+	Führen Sie ein Reverse Engineering des Codes in ein UML Klassendiagramm durch. Bilden Sie Referenzen möglichst durch Assoziationen ab. Bereiten Sie die Lösung so vor, dass Code und Lösung auf einer (Querformat-)Seite sichtbar sind.
+	\vspace{0.8cm}
+	
+	\noindent
+	\begin{minipage}[t]{0.45\textwidth}
+		\textbf{\large \textbullet~ Gegebener Java-Code:} \\[0.2cm]
+		\begin{lstlisting}
+			class Platz {
+				private int nr;
+				private Lager l;
+			}
+			
+			class Lager {
+				private double size;
+				public LagerTyp art;
+				private Platz[] places;
+				private Platz mainpl;
+				private Food f;
+			}
+			
+			abstract class Food {
+				private int mhd;
+				public Lager zl;
+				
+				public int getMhd() {
+					return mhd;
+				}
+				public void setMhd(int mhd) {
+					this.mhd = mhd;
+				}
+			}
+			
+			class Fruit extends Food {
+				public String type;
+				private String color;
+				public Hashtable Lagerung;
+				// Key: Lager (Typ: Lager)
+				// Value: p (Typ: Platz)
+			}
+			
+			enum LagerTyp {
+				freeze,
+				nofreeze;
+			}
+		\end{lstlisting}
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{0.52\textwidth}
+		\textbf{\large \textbullet~ UML Klassendiagramm:} \\[0.5cm]
+		\begin{center}
+			\begin{tikzpicture}[>=stealth, scale=0.8, transform shape, baseline=(current bounding box.north)]
+				
+				% --- Klassen definieren ---
+				
+				% Lager (Zentral)
+				\node[umlclass3] (lager) at (0, 0) {
+					\textbf{Lager}
+					\nodepart{two}
+					- size : double \\
+					+ art : LagerTyp
+					\nodepart{three}
+					\vspace{0.2cm} % Leerer Methodenbereich
+				};
+				
+				% Platz (Oben)
+				\node[umlclass3] (platz) at (0, 5.5) {
+					\textbf{Platz}
+					\nodepart{two}
+					- nr : int
+					\nodepart{three}
+					\vspace{0.2cm}
+				};
+				
+				% LagerTyp (Links unten)
+				\node[umlenum] (lagertyp) at (-4, -2.5) {
+					\textbf{<<enumeration>>} \\ \textbf{LagerTyp}
+					\nodepart{two}
+					freeze \\ nofreeze
+				};
+				
+				% Food (Rechts)
+				\node[umlclass3] (food) at (6.5, 0) {
+					\textit{\textbf{Food \{abstract\}}}
+					\nodepart{two}
+					- mhd : int
+					\nodepart{three}
+					+ getMhd() : int \\
+					+ setMhd(mhd : int) : void
+				};
+				
+				% Fruit (Unten Rechts)
+				\node[umlclass3] (fruit) at (6.5, -4.5) {
+					\textbf{Fruit}
+					\nodepart{two}
+					+ type : String \\
+					- color : String
+					\nodepart{three}
+					\vspace{0.2cm}
+				};
+				
+				% --- Beziehungen (Assoziationen & Vererbung) ---
+				
+				% Vererbung: Fruit extends Food
+				\draw[-{Triangle[open, fill=white, scale=1.5]}] (fruit.north) -- (food.south);
+				
+				% ZUSAMMENGEFASST: Bidirektionale Assoziation (places & l) - Linke Spur
+				\draw[<->] ([xshift=-1.5cm]lager.north) -- 
+				node[left, pos=0.15]{\small - l [1]} 
+				node[left, pos=0.85]{\small - places [*]} ([xshift=-1.5cm]platz.south);
+				
+				% SEPARAT: Lager -> Platz (mainpl) - Rechte Spur
+				\draw[->] ([xshift=1.5cm]lager.north) -- 
+				node[right]{\small - mainpl [0..1]} ([xshift=1.5cm]platz.south);
+				
+				
+				
+				% Lager -> Food (f) - Obere Spur
+				\draw[->] ([yshift=0.6cm]lager.east) -- node[above]{\small - f [1]} ([yshift=0.6cm]food.west);
+				
+				% Food -> Lager (zl) - Untere Spur
+				\draw[->] ([yshift=-0.6cm]food.west) -- node[below]{\small + zl [1]} ([yshift=-0.6cm]lager.east);
+				
+				% --- Anpassung Vorlesungsstil: Hashtable als Assoziationsklasse ---
+				
+				% 1. Die Assoziationsklasse selbst (hält den Value "Platz")
+				\node[umlclass3] (lagerung) at (2.5, -4.5) {
+					\textbf{Lagerung}
+					\nodepart{two}
+					+ p : Platz
+					\nodepart{three}
+					\vspace{0.2cm}
+				};
+				
+				% 2. Die Hauptlinie zwischen Container (Fruit) und Key (Lager)
+				\draw[-] (fruit.north west) -- coordinate (assoc_mid) 
+				node[pos=0.1, below left]{\small *} 
+				node[pos=0.9, below right]{\small *} 
+				(lager.south east);
+				
+				% 3. Die gestrichelte Verbindungslinie zur Assoziationsklasse
+				\draw[dashed, thick] (assoc_mid) -- (lagerung.north);
+				
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	
+	% ==========================================
+	% AUFGABE 4: FESTIVAL
+	% ==========================================
+	\newpage
+	
+	\noindent\underline{\textbf{\Large Aufgabe 4: Festival}}\\[0.3cm]
+	
+	\begin{enumerate}[label=\textbf{\alph*)}]
+		\item Bilden Sie den folgenden Sachverhalt mit einem Klassendiagramm ab:\\
+		Von jedem Festival werden die Bezeichnung, das Datum sowie der Veranstaltungsort gespeichert. Auf
+		einem Festival können mehrere Bands spielen, die wiederum auf mehreren Festivals spielen können. Dabei
+		wird die Höhe der Gage, die eine Band für einen Auftritt erhält, gespeichert. Für jede Band werden der
+		Namen sowie deren Musikgenre gespeichert. Eine Band kann auf einem Festival mehrere Songs spielen,
+		aber auf einem Festival kann ein Song von höchstens einer Band gespielt werden. Ein Song kann von einer
+		Band auf mehreren Festivals gespielt werden. Von Songs werden der Titel und die Länge gespeichert.
+		
+		% Lösungsfeld für Aufgabe 4a
+		\vspace{0.5cm}
+		\textbf{\large Lösung zu 4a):} \\[0.3cm]
+		\begin{center}
+			\begin{tikzpicture}[>=stealth, scale=0.9, transform shape]
+				
+				% Style für Klassen
+				\tikzset{
+					umlclass2/.style={
+						draw, 
+						rectangle split, 
+						rectangle split parts=2, 
+						rectangle split part fill={gray!15, white},
+						align=left,
+						font=\small,
+						minimum width=3.5cm
+					}
+				}
+				
+				% --- Klassen ---
+				\node[umlclass2] (festival) at (0, 0) {
+					\textbf{Festival}
+					\nodepart{two}
+					- bezeichnung : String \\
+					- datum : Date \\
+					- ort : String
+				};
+				
+				\node[umlclass2] (band) at (10, 0) {
+					\textbf{Band}
+					\nodepart{two}
+					- name : String \\
+					- genre : String
+				};
+				
+				% --- Assoziationsklasse Auftritt ---
+				\node[umlclass2] (auftritt) at (5, -3) {
+					\textbf{Auftritt}
+					\nodepart{two}
+					- gage : double
+				};
+				
+				% --- Klasse Song ---
+				\node[umlclass2] (song) at (5, -7) {
+					\textbf{Song}
+					\nodepart{two}
+					- titel : String \\
+					- laenge : double
+				};
+				
+				% --- Verbindungen ---
+				
+				% Festival zu Band (Many-to-Many)
+				\draw (festival.east) -- node[pos=0.1, above]{\scriptsize *} node[pos=0.9, above]{\scriptsize *} coordinate (mid) (band.west);
+				
+				% Gestrichelte Linie zur Assoziationsklasse
+				\draw[dashed] (mid) -- (auftritt.north);
+				
+				% Assoziation von Auftritt zu Song (Ein Auftritt hat viele Songs, ein Song wird bei vielen Auftritten gespielt)
+				\draw (auftritt.south) -- coordinate (songmid) node[pos=0.1, right]{\scriptsize *} node[pos=0.9, right]{\scriptsize *} (song.north);
+				
+				
+				
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.5cm}
+		
+		\item Ändern bzw. erweitern Sie die Lösung wie folgt:\\
+		Ein Festival kann mit gleicher Bezeichnung und gleichem Ort in mehreren Jahren stattfinden. Dabei
+		können sich die Bands, die dort spielen, von Jahr zu Jahr ändern.
+		
+		% Lösungsfeld für Aufgabe 4b
+		\vspace{1cm}
+		\textbf{\large Lösung zu 4b):} \\[0.3cm]
+		\begin{center}
+			\begin{tikzpicture}[>=stealth, scale=0.9, transform shape]
+				
+				% Style für Klassen
+				\tikzset{
+					umlclass2/.style={
+						draw, 
+						rectangle split, 
+						rectangle split parts=2, 
+						rectangle split part fill={gray!15, white},
+						align=left,
+						font=\small,
+						minimum width=3.2cm
+					}
+				}
+				
+				% --- Klassen ---
+				% Allgemeines Festival (nur Name und Ort)
+				\node[umlclass2] (festival) at (0, 0) {
+					\textbf{Festival}
+					\nodepart{two}
+					- bezeichnung : String \\
+					- ort : String
+				};
+				
+				% Spezifische Ausgabe pro Jahr
+				\node[umlclass2] (ausgabe) at (0, -4) {
+					\textbf{FestivalAusgabe}
+					\nodepart{two}
+					- datum : Date
+				};
+				
+				% Band (unverändert)
+				\node[umlclass2] (band) at (9, -4) {
+					\textbf{Band}
+					\nodepart{two}
+					- name : String \\
+					- genre : String
+				};
+				
+				% Assoziationsklasse Auftritt (hängt jetzt an der Ausgabe!)
+				\node[umlclass2] (auftritt) at (4.5, -6.5) {
+					\textbf{Auftritt}
+					\nodepart{two}
+					- gage : double
+				};
+				
+				% Klasse Song (unverändert)
+				\node[umlclass2] (song) at (4.5, -10) {
+					\textbf{Song}
+					\nodepart{two}
+					- titel : String \\
+					- laenge : double
+				};
+				
+				% --- Verbindungen ---
+				
+				% Komposition: Festival besteht aus FestivalAusgaben
+				\draw[{Diamond[fill=black, length=4mm, width=3mm]}-] (festival.south) -- node[pos=0.15, right]{\scriptsize 1} node[pos=0.85, right]{\scriptsize 1..*} (ausgabe.north);
+				
+				% FestivalAusgabe zu Band (Many-to-Many)
+				\draw (ausgabe.east) -- node[pos=0.1, above]{\scriptsize *} node[pos=0.9, above]{\scriptsize *} coordinate (mid) (band.west);
+				
+				% Gestrichelte Linie zur Assoziationsklasse
+				\draw[dashed] (mid) -- (auftritt.north);
+				
+				% Assoziation von Auftritt zu Song
+				\draw (auftritt.south) -- coordinate (songmid) node[pos=0.1, right]{\scriptsize *} node[pos=0.9, right]{\scriptsize *} (song.north);
+				
+				
+				
+			\end{tikzpicture}
+		\end{center}
+	\end{enumerate}
+	
+	% ==========================================
+	% AUFGABE 5: WEINGUT I
+	% ==========================================
+	\newpage
+	
+	\noindent\underline{\textbf{\Large Aufgabe 5: Weingut I}}\\[0.3cm]
+	
+	\noindent
+	\begin{minipage}[t]{0.4\textwidth}
+		\textbf{\large \textbullet~ Sachverhalt:}\\[0.2cm]
+		Ein Weingutsverwaltungssystem speichert für jedes Weingut den Namen und die Anzahl der Hektar Rebfläche.
+		Zu einem Weingut können mehrere Weingärten gehören, wobei jeder Weingarten immer zu höchstens einem
+		Weingut gehört. Für jeden Weingarten werden die Bezeichnung, die Adresse und die Rebsorte festgehalten.
+		Dabei sind nur folgende Rebsorten möglich: Riesling, Blauburgunder, Silvaner und Chardonnay.\\[0.2cm]
+		Jedes Weingut kann von mehreren Personen besucht werden, die dort Wein verkosten. Diese werden als Besu\-cher*innen bezeichnet. Ein*e Besucher*in kann auch mehrere Weingüter besuchen, wobei jede Weinverkostung
+		mit Datum und Dauer dokumentiert wird. Von Personen werden Name und Geburtsdatum gespeichert. Mitar\-beiter*innen (MA) sind spezielle Personen. Von ihnen wird zusätzlich die Qualifikation erfasst.
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{0.58\textwidth}
+		\textbf{\large \textbullet~ Lösung zu Aufgabe 5:} \\[0.3cm]
+		\begin{center}
+			\begin{tikzpicture}[>=stealth, scale=0.75, transform shape, baseline=(current bounding box.north)]
+				
+				% --- Styles definieren ---
+				\tikzset{
+					umlclass2/.style={
+						draw, 
+						rectangle split, 
+						rectangle split parts=2, 
+						rectangle split part fill={gray!15, white},
+						align=left,
+						font=\small,
+						minimum width=3.5cm
+					},
+					umlenum/.style={
+						draw, 
+						rectangle split, 
+						rectangle split parts=2, 
+						rectangle split part fill={gray!15, white},
+						align=center,
+						font=\small,
+						minimum width=2.8cm
+					}
+				}
+				
+				% --- Klassen ---
+				
+				% Weingut (Mitte Links)
+				\node[umlclass2] (weingut) at (0, 0) {
+					\textbf{Weingut}
+					\nodepart{two}
+					- name : String \\
+					- rebfläche : double
+				};
+				
+				% Weingarten (Unten Links)
+				\node[umlclass2] (weingarten) at (0, -3.5) {
+					\textbf{Weingarten}
+					\nodepart{two}
+					- bezeichnung : String \\
+					- adresse : String \\
+					- rebsorte : Rebsorte
+				};
+				
+				% Enum Rebsorte (Ganz Unten Links)
+				\node[umlenum] (rebsorte) at (0, -7.5) {
+					\textbf{<<enumeration>>} \\ \textbf{Rebsorte}
+					\nodepart{two}
+					Riesling \\ Blauburgunder \\ Silvaner \\ Chardonnay
+				};
+				
+				% Person (Oben Rechts)
+				\node[umlclass2] (person) at (9, 3.5) {
+					\textbf{Person}
+					\nodepart{two}
+					- name : String \\
+					- geburtsdatum : Date
+				};
+				
+				% BesucherIn (Mitte Rechts)
+				\node[umlclass2] (besucherin) at (7, 0) {
+					\textbf{BesucherIn}
+					\nodepart{two}
+					\vspace{0.2cm} % Leer, da keine extra Attribute im Text stehen
+				};
+				
+				% MitarbeiterIn (Rechts Außen)
+				\node[umlclass2] (mitarbeiter) at (11.5, 0) {
+					\textbf{MitarbeiterIn (MA)}
+					\nodepart{two}
+					- qualifikation : String
+				};
+				
+				% Assoziationsklasse Weinverkostung
+				\node[umlclass2] (verkostung) at (3.5, -2.5) {
+					\textbf{Weinverkostung}
+					\nodepart{two}
+					- datum : Date \\
+					- dauer : int
+				};
+				
+				
+				% --- Beziehungen ---
+				
+				% Weingut zu Weingarten
+				% "Ein Weingut hat mehrere (*), Weingarten gehört zu höchstens einem (0..1)"
+				\draw (weingut.south) -- node[left, pos=0.1]{\scriptsize 0..1} node[left, pos=0.9]{\scriptsize *} (weingarten.north);
+				
+				
+				% Vererbung separat und SAUBER gezeichnet (Pfeile zeigen exakt nach oben)
+				\draw[-{Triangle[open, fill=white, scale=1.5]}] (besucherin.north) -- ++(0, 1.5) -| ([xshift=-0.5cm]person.south);
+				\draw[-{Triangle[open, fill=white, scale=1.5]}] (mitarbeiter.north) -- ++(0, 1.5) -| ([xshift=0.5cm]person.south);
+				
+				% Assoziation Weingut - BesucherIn (Many-to-Many)
+				\draw (weingut.east) -- node[above, pos=0.1]{\scriptsize *} node[above, pos=0.9]{\scriptsize *} coordinate (wv_mid) (besucherin.west);
+				
+				% Assoziationsklasse Weinverkostung anbinden
+				\draw[dashed] (wv_mid) -- (verkostung.north);
+				
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	
+	% ==========================================
+	% AUFGABE 6: WEINGUT II
+	% ==========================================
+	\newpage
+	
+	\noindent\underline{\textbf{\Large Aufgabe 6: Weingut II}}\\[0.3cm]
+	Erweitern Sie das Klassendiagramm aus Aufgabe 5 wie folgt:\\[0.3cm]
+	
+	\noindent
+	\begin{minipage}[t]{0.38\textwidth}
+		\textbf{\large \textbullet~ Sachverhalt:}\\[0.2cm]
+		Sogenannte Winzergenossenschaften sind einerseits spezielle Weingüter, und andererseits werden sie durch
+		den Zusammenschluss mehrerer Weingüter gebildet. Von Winzergenossenschaften wird zusätzlich gespeichert,
+		ob sie einen Direktverkauf haben und welches Werbemodell sie haben -- dabei unterscheidet man ,,jährlich``,
+		,,halbjährlich`` und ,,nach Bedarf``.\\[0.2cm]
+		Jedes Weingut hat eine*n MA als Kellermeister*in. Weingüter können eine Kellerei enthalten, für die die Be\-zeichnung und die Öffnungszeiten erfasst werden. Eine Kellerei kann auch mehreren Weingütern zugeordnet
+		sein. Jeder Weingarten ist Teil von genau einem Weinberg, zu jedem Weinberg gehören mehrere Weingärten.
+		Von Weinbergen wird der Name gespeichert. Jeder Weinberg wird entweder von einer/einem ,,normalen`` MA
+		geleitet, oder von einer/m Winzer*in. Winzer*innen sind spezielle MA, von denen zusätzlich zu Name und
+		Geburtsdatum auch noch das Datum der Abschlussprüfung gespeichert wird und ob es sich um eine verkürzte
+		Ausbildung gehandelt hat.
+	\end{minipage}%
+	\hfill
+	\begin{minipage}[t]{0.60\textwidth}
+		\textbf{\large \textbullet~ Lösung zu Aufgabe 6:} \\[0.3cm]
+		\begin{center}
+			\begin{tikzpicture}[>=stealth, scale=0.65, transform shape, baseline=(current bounding box.north)]
+				
+				% --- Styles definieren ---
+				\tikzset{
+					umlclass2/.style={
+						draw, 
+						rectangle split, 
+						rectangle split parts=2, 
+						rectangle split part fill={gray!15, white},
+						align=left,
+						font=\small,
+						minimum width=3.5cm
+					},
+					umlenum/.style={
+						draw, 
+						rectangle split, 
+						rectangle split parts=2, 
+						rectangle split part fill={gray!15, white},
+						align=center,
+						font=\small,
+						minimum width=2.8cm
+					}
+				}
+				
+				% --- ALTE KLASSEN (aus Aufgabe 5, leicht verschoben) ---
+				
+				\node[umlclass2] (weingut) at (0, 0) {
+					\textbf{Weingut}
+					\nodepart{two}
+					- name : String \\
+					- rebfläche : double
+				};
+				
+				\node[umlclass2] (weingarten) at (0, -5.5) {
+					\textbf{Weingarten}
+					\nodepart{two}
+					- bezeichnung : String \\
+					- adresse : String \\
+					- rebsorte : Rebsorte
+				};
+				
+				\node[umlenum] (rebsorte) at (0, -9.5) {
+					\textbf{<<enumeration>>} \\ \textbf{Rebsorte}
+					\nodepart{two}
+					Riesling \\ Blauburgunder \\ Silvaner \\ Chardonnay
+				};
+				
+				\node[umlclass2] (person) at (9, 5.5) {
+					\textbf{Person}
+					\nodepart{two}
+					- name : String \\
+					- geburtsdatum : Date
+				};
+				
+				\node[umlclass2] (besucherin) at (5, 2.5) {
+					\textbf{BesucherIn}
+					\nodepart{two}
+					\vspace{0.2cm} 
+				};
+				
+				\node[umlclass2] (mitarbeiter) at (11, 0) {
+					\textbf{MitarbeiterIn (MA)}
+					\nodepart{two}
+					- qualifikation : String
+				};
+				
+				\node[umlclass2] (verkostung) at (2, 3.5) {
+					\textbf{Weinverkostung}
+					\nodepart{two}
+					- datum : Date \\
+					- dauer : int
+				};
+				
+				% --- NEUE KLASSEN (aus Aufgabe 6) ---
+				
+				\node[umlclass2] (kellerei) at (-3.5, 4) {
+					\textbf{Kellerei}
+					\nodepart{two}
+					- bezeichnung : String \\
+					- öffnungszeiten : String
+				};
+				
+				\node[umlclass2] (genossenschaft) at (-5.5, -2) {
+					\textbf{Winzergenossenschaft}
+					\nodepart{two}
+					- direktverkauf : boolean \\
+					- werbemodell : Werbemodell
+				};
+				
+				\node[umlenum] (werbemodell) at (-5.5, -6.5) {
+					\textbf{<<enumeration>>} \\ \textbf{Werbemodell}
+					\nodepart{two}
+					jährlich \\ halbjährlich \\ nach Bedarf
+				};
+				
+				\node[umlclass2] (weinberg) at (5, -5.5) {
+					\textbf{Weinberg}
+					\nodepart{two}
+					- name : String
+				};
+				
+				\node[umlclass2] (winzerin) at (11, -5.5) {
+					\textbf{WinzerIn}
+					\nodepart{two}
+					- abschlussprüfung : Date \\
+					- verkürzteAusbildung : boolean
+				};
+				
+				% --- BEZIEHUNGEN ---
+				
+				% Alte Beziehungen (aus A5)
+				\draw (weingut.south) -- node[left, pos=0.1]{\scriptsize 0..1} node[left, pos=0.9]{\scriptsize *} (weingarten.north);
+				\draw[->, dashed] (weingarten.south) -- (rebsorte.north);
+				
+				\coordinate (p_mid) at (9, 4); 
+				\draw[-{Triangle[open, fill=white, scale=1.5]}] (p_mid) -- (person.south);
+				\draw (besucherin.north) |- (p_mid);
+				\draw (mitarbeiter.north) |- (p_mid);
+				
+				\draw (weingut.north east) -- node[above, pos=0.1]{\scriptsize *} node[above, pos=0.9]{\scriptsize *} coordinate (wv_mid) (besucherin.south west);
+				\draw[dashed] (wv_mid) -- (verkostung.south east);
+				
+				% Neue Beziehungen (aus A6)
+				
+				% Weingut -> Kellerei
+				\draw (weingut.north) |- node[right, pos=0.2]{\scriptsize *} node[below, pos=0.9]{\scriptsize 0..1} (kellerei.east);
+				
+				% Weingut -> KellermeisterIn (MA)
+				\draw (weingut.east) -- node[above, pos=0.1]{\scriptsize *} node[above, pos=0.85]{\scriptsize 1} node[below, pos=0.85]{\scriptsize + kellermeisterIn} (mitarbeiter.west);
+				
+				% Genossenschaft -> Weingut (Vererbung & Aggregation)
+				\draw[-{Triangle[open, fill=white, scale=1.5]}] (genossenschaft.north) |- (weingut.west);
+				\draw[{Diamond[open, length=4mm, width=3mm]}-] (genossenschaft.east) -- node[below, pos=0.15]{\scriptsize 0..1} node[below, pos=0.85]{\scriptsize 1..*} (weingut.south west);
+				
+				% Genossenschaft -> Werbemodell
+				\draw[->, dashed] (genossenschaft.south) -- (werbemodell.north);
+				
+				% Weingarten -> Weinberg (Komposition)
+				\draw[{Diamond[fill=black, length=4mm, width=3mm]}-] (weinberg.west) -- node[above, pos=0.15]{\scriptsize 1} node[above, pos=0.85]{\scriptsize *} (weingarten.east);
+				
+				% WinzerIn -> MA (Vererbung)
+				\draw[-{Triangle[open, fill=white, scale=1.5]}] (winzerin.north) -- (mitarbeiter.south);
+				
+				% Weinberg -> Leiter (entweder MA oder WinzerIn)
+				\draw (weinberg.north east) -- node[above, pos=0.1]{\scriptsize *} node[above, pos=0.9]{\scriptsize 1} node[below, pos=0.9]{\scriptsize + leiter} coordinate[pos=0.4] (xor1) (mitarbeiter.south west);
+				
+				\draw (weinberg.east) -- node[above, pos=0.1]{\scriptsize *} node[above, pos=0.9]{\scriptsize 1} node[below, pos=0.9]{\scriptsize + leiter} coordinate[pos=0.4] (xor2) (winzerin.west);
+				
+				% XOR-Bedingung
+				\draw[dashed] (xor1) to[bend left=20] node[right]{\scriptsize \{XOR\}} (xor2);
+				
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	
+\end{document}

@@ -1,0 +1,887 @@
+\documentclass[a4paper,12pt]{article}
+
+% Packages
+\usepackage[top=2cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{tikz}
+\usepackage{longtable}
+\usetikzlibrary{shapes.multipart, positioning, arrows.meta, shapes.geometric}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Modellierung \\ Sommersemester 2026}
+\fancyhead[C]{Stefan Mallaun}
+\fancyhead[R]{\includegraphics[height=0.8cm,]{tu_wien_logo}} % Platzhalter für Logo
+\fancyfoot[C]{\thepage}
+
+% Section formatting
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% Globale TikZ Styles für ALLE Diagramme
+\tikzset{
+	umlclass/.style={
+		rectangle split,
+		rectangle split parts=2,
+		draw,
+		text centered,
+		minimum width=2.5cm,
+		font=\sffamily\small
+	},
+	umlobject/.style={
+		rectangle,
+		draw,
+		fill=white, % Wichtig, damit Linien im Hintergrund verdeckt werden
+		text centered,
+		minimum height=0.8cm,
+		minimum width=3.5cm,
+		font=\sffamily\small
+	}
+}
+
+\begin{document}
+	
+	\begin{center}
+		\textbf{\Large Modellierung -- Sommersemester 2026}\\
+		Übung 1: Klassendiagramm
+	\end{center}
+	
+	\section{Aufgabe 1: Einleitende Beispiele, Teil 1}
+	
+	\noindent \textit{Modellierungsbeispiel:} Gegeben seien nachfolgende Ausschnitte aus Klassendiagrammen. Modellieren Sie zu jedem Ausschnitt ein passendes Objektdiagramm, das \textbf{alle} gegebenen Multiplizitäten (und nicht nur manche) verdeutlicht.\\[1em]
+	\textit{Hinweis für die Präsentation in der Übung:} Bereiten Sie das Beispiel so für die Übung vor, dass jeweils Angabe und Lösung gleichzeitig zu sehen sind.\\[1em]
+	\textit{Zusatzfragen:} Was ist ein Objekt? Erläutern Sie die Notation eines Objekts. Wo bzw. wie sieht man den Unterschied zwischen 1:1-, 1:n- und n:m-Assoziationen im Objektdiagramm?\\[1em]
+	
+	\textit{Antwort:} Ein Objekt ist eine Instanz einer Klasse. Während eine Klasse den allgemeinen Bauplan darstellt, ist ein Objekt die konkrete Ausprägung, bei der jedes Objekt unterschiedliche aktuelle Werte für seine Attribute besitzen kann. \\ 
+	Notation:
+	\begin{itemize}
+	 			\item Nur Objektbezeichnung: objektName (z.B. alesMiller)
+				\item Anonymes Objekt: :KlassenName (z.B. :Person)
+				\item Vollständige Benennung: objektName:KlassenName (z.B. alexMiller:Person) unterhalb können dann attribute mit ihren aktuellen Werten aufgelistet werden.
+	\end{itemize} 
+	Unterschied:
+	\begin{itemize}
+		\item Nur Objektbezeichnung: objektName (z.B. alesMiller)
+		\item Anonymes Objekt: :KlassenName (z.B. :Person)
+		\item Vollständige Benennung: objektName:KlassenName (z.B. alexMiller:Person) unterhalb können dann attribute mit ihren aktuellen Werten aufgelistet werden.
+	\end{itemize} 
+	Notation:
+	\begin{itemize}
+		\item 1:1: es ist schwierig teilw. zwischen diesen Notationen zu unterscheiden. Da eine 1:1: Meist zwei Objekte mit einer Linie verbindet heißt das aber nicht, dass es nur die 1:1 Verbindung zulässt.
+		\item 1:n: sieht man indem ein Objekt mit mehreren anderen Objekten verbunden ist. 
+		\item n:m: kann man sehen, dass mehrere Objekte von einer Klasse zu anderen der anderen Klassen verbunden ist. Man kann aber nicht 100\% feststellen, dass es wirklich eine n:m Verbindung ist oder doch nur eine 1:n Verbindung ist. Dies kann man nur im Klassendiagramm feststellen. 
+		\item Die Verwirrung kann passieren, da ein Objektdiagramm nur einen Momentaufnahme ist somit kann sie auch anders aussehen zu einem anderen Zeitpunkt
+	\end{itemize}
+	\begin{itemize}
+		% --- AUFGABE A ---
+		\item[\textbf{a)}] \quad
+		\begin{tikzpicture}[baseline=(gast.center)]
+			\node[umlclass] (gast) {\textbf{Gast} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+		\end{tikzpicture} \\[1em]
+		\begin{tikzpicture}
+			\node[umlobject] (gastA) {\underline{gastA : Gast}};
+		\end{tikzpicture}
+		\vspace{0.8cm}
+		
+		% --- AUFGABE B ---
+		\item[\textbf{b)}] \quad
+		\begin{tikzpicture}[baseline=(gast.center)]
+			\node[umlclass] (gast) {\textbf{Gast} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\node[umlclass, right=3cm of gast] (zimmer) {\textbf{Zimmer} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\draw (gast) -- node[above] {\small bucht} node[pos=0.15, above] {\small 0..1} node[pos=0.85, above] {\small 1} (zimmer);
+		\end{tikzpicture} \\[1em]
+		\begin{tikzpicture}
+			\node[umlobject] (gastA) {\underline{gastA : Gast}};
+			\node[umlobject, right=3cm of gastA] (zimmer1) {\underline{zimmer1 : Zimmer}};
+			\node[umlobject, below=0.5cm of zimmer1] (zimmer2) {\underline{zimmer2 : Zimmer}};
+			
+			\draw (gastA) -- node[below] {\small bucht} (zimmer1);
+		\end{tikzpicture}
+		\vspace{0.8cm}
+		
+		% --- AUFGABE C ---
+		\item[\textbf{c)}] \quad
+		\begin{tikzpicture}[baseline=(gast.center)]
+			\node[umlclass] (gast) {\textbf{Gast} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\node[umlclass, right=3cm of gast] (zimmer) {\textbf{Zimmer} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\draw (gast) -- node[above] {\small wohnt} node[pos=0.1, above] {\small 1} node[pos=0.2, below] {\small hGast} node[pos=0.9, above] {\small *} (zimmer);
+		\end{tikzpicture} \\[1em]
+		\begin{tikzpicture}
+			\node[umlobject] (gastA) {\underline{gastA : Gast}};
+			
+			\node[umlobject, right=4cm of gastA, yshift=0.8cm] (zimmer1) {\underline{zimmer1 : Zimmer}};
+			\node[umlobject, right=4cm of gastA, yshift=-0.8cm] (zimmer2) {\underline{zimmer2 : Zimmer}};
+			
+			\draw (gastA.east) -- node[above, sloped] {\small wohnt} node[pos=0.15, below] {\small hGast} (zimmer1.west);
+			\draw (gastA.east) -- node[below, sloped] {\small wohnt} node[pos=0.15, above] {\small hGast} (zimmer2.west);
+		\end{tikzpicture}
+		\vspace{0.8cm}
+		
+		% --- AUFGABE D ---
+		\item[\textbf{d)}] \quad
+		\begin{tikzpicture}[baseline=(gast.center)]
+			\node[umlclass] (gast) {\textbf{Gast} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\node[umlclass, right=3cm of gast] (zimmer) {\{abstract\} \\ \textbf{Zimmer} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\node[umlclass, below=1cm of zimmer] (suite) {\textbf{Suite} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\draw (gast) -- node[pos=0.1, above] {\small *} node[pos=0.9, above] {\small *} (zimmer);
+			\draw[-{Triangle[fill=white, length=3.5mm, width=4mm]}] (suite) -- (zimmer);
+		\end{tikzpicture} \\[1em]
+		\begin{tikzpicture}
+			% Linke Seite: Gäste
+			\node[umlobject] (gast1) {\underline{gast1 : Gast}};
+			\node[umlobject, below=0.5cm of gast1] (gast2) {\underline{gast2 : Gast}};
+			\node[umlobject, below=0.5cm of gast2] (gast3) {\underline{gast3 : Gast}}; % Beweis 0 Suiten
+			
+			% Rechte Seite: Suiten
+			\node[umlobject, right=4cm of gast1] (suite1) {\underline{suite1 : Suite}};
+			\node[umlobject, below=0.5cm of suite1] (suite2) {\underline{suite2 : Suite}};
+			\node[umlobject, below=0.5cm of suite2] (suite3) {\underline{suite3 : Suite}}; % Beweis 0 Gäste
+			
+			% Verbindungen für das n:m (*)
+			\draw (gast1.east) -- (suite1.west);
+			\draw (gast1.east) -- (suite2.west);
+			\draw (gast2.east) -- (suite1.west);
+		\end{tikzpicture}
+		\vspace{0.8cm}
+		
+		% --- AUFGABE E ---
+		\item[\textbf{e)}] \quad
+		\begin{tikzpicture}[baseline=(gast.center)]
+			\node[umlclass] (gast) {\textbf{Gast} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\node[umlclass, right=4cm of gast] (zimmer) {\textbf{Zimmer} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\draw (gast) -- node[pos=0.1, below] {\small *} node[pos=0.9, below] {\small 1..*} coordinate[midway] (mid) (zimmer);
+			\node[umlclass, above=1cm of mid] (buchung) {\textbf{Buchung} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\draw[dashed] (buchung) -- (mid);
+		\end{tikzpicture} \\[1em]
+		\begin{tikzpicture}
+			\node[umlobject] (g1) at (0, 0) {\underline{gast1 : Gast}};
+			\node[umlobject] (g2) at (0, -4) {\underline{gast2 : Gast}};
+			
+			\node[umlobject] (z1) at (8, 0) {\underline{zimmer1 : Zimmer}};
+			\node[umlobject] (z2) at (8, -2) {\underline{zimmer2 : Zimmer}};
+			\node[umlobject] (z3) at (11, -4) {\underline{zimmer3 : Zimmer}}; % Beweis 0 Gäste
+			
+			\draw (g1.east) -- coordinate(m1) (z1.west);
+			\node[umlobject] (b1) at (4, 1.2) {\underline{buchung1 : Buchung}};
+			\draw[dashed] (b1) -- (m1);
+			
+			\draw (g1.east) -- coordinate[pos=0.25] (m2) (z2.west);
+			\node[umlobject] (b2) at (1.5, -2) {\underline{buchung2 : Buchung}};
+			\draw[dashed] (b2) -- (m2);
+			
+			\draw (g2.east) -- coordinate[pos=0.75] (m3) (z2.west);
+			\node[umlobject] (b3) at (6.5, -4) {\underline{buchung3 : Buchung}};
+			\draw[dashed] (b3) -- (m3);
+		\end{tikzpicture}
+		\vspace{0.8cm}
+		
+		% --- AUFGABE F ---
+		\item[\textbf{f)}] \quad
+		\begin{tikzpicture}[baseline=(gast.center)]
+			\node[umlclass] (gast) {\textbf{Gast} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\node[umlclass, right=4cm of gast] (zimmer) {\textbf{Zimmer} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\draw (gast) -- 
+			node[pos=0.15, below] {\small *} 
+			node[pos=0.2, above] {\scriptsize \{non-unique\}} 
+			node[pos=0.85, below] {\small 1..*} 
+			node[pos=0.75, above] {\scriptsize \{non-unique\}} 
+			coordinate[midway] (mid) (zimmer);
+			\node[umlclass, above=1cm of mid] (buchung) {\textbf{Buchung} \nodepart{two} \rule[-1ex]{0pt}{3ex}};
+			\draw[dashed] (buchung) -- (mid);
+		\end{tikzpicture} \\[1em]
+		\begin{tikzpicture}
+			\node[umlobject] (g1) at (0, 0) {\underline{gast1 : Gast}};
+			\node[umlobject] (g2) at (0, -4) {\underline{gast2 : Gast}};
+			
+			\node[umlobject] (z1) at (8, 0) {\underline{zimmer1 : Zimmer}};
+			\node[umlobject] (z2) at (8, -2) {\underline{zimmer2 : Zimmer}};
+			\node[umlobject] (z3) at (11, -4) {\underline{zimmer3 : Zimmer}}; % Beweis 0 Gäste
+			
+			% non-unique: Zwei gebogene Linien zwischen denselben Objekten
+			\draw (g1.east) to[bend left=20] coordinate(m1) (z1.west);
+			\node[umlobject] (b1) at (4, 1.5) {\underline{buchung1 : Buchung}};
+			\draw[dashed] (b1) -- (m1);
+			
+			\draw (g1.east) to[bend right=20] coordinate(m2) (z1.west);
+			\node[umlobject] (b2) at (4, -1.5) {\underline{buchung2 : Buchung}};
+			\draw[dashed] (b2) -- (m2);
+			
+			% Weitere Links, um 1..* und * zu beweisen
+			\draw (g1.east) -- coordinate[pos=0.25] (m3) (z2.west);
+			\node[umlobject] (b3) at (1.5, -2) {\underline{buchung3 : Buchung}};
+			\draw[dashed] (b3) -- (m3);
+			
+			\draw (g2.east) -- coordinate[pos=0.75] (m4) (z2.west);
+			\node[umlobject] (b4) at (6.5, -4) {\underline{buchung4 : Buchung}};
+			\draw[dashed] (b4) -- (m4);
+		\end{tikzpicture}
+	\end{itemize}
+	
+	\section{Aufgabe 2: Einleitende Beispiele, Teil 2}
+	
+	Modellieren Sie die Sachverhalte als Klassendiagramme und treffen Sie realistische Annahmen wo nötig:
+	
+	\begin{itemize}
+		\item[\textbf{a)}] \textit{Modellierungsbeispiel:} Für jedes Buch in einer Bibliothek werden der Titel, der Autor bzw. die Autorin, das Erscheinungsjahr und die ISBN-Nummer erfasst. Zusätzlich werden das Alter des Buches (abhängig vom Erscheinungsjahr) und die Gesamtanzahl aller in der Bibliothek vorhandenen Bücher dokumentiert. Es ist möglich, ein neues Buch aufzunehmen, zu entfernen und nach einem bestimmten Buch zu suchen. Ein Buch kann bei einer oder mehreren Lesungen verwendet werden. Von jeder Lesung werden der Titel, der Veranstaltungsort und das Veranstaltungsdatum gespeichert.\\
+		\textit{Anmerkung: Modellieren Sie den Sachverhalt ausschließlich mit den beiden Klassen Buch und Lesung.}
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				umlclass/.style={
+					rectangle split,
+					rectangle split parts=3, 
+					draw,
+					text width=6.5cm,
+					align=left,       
+					font=\sffamily\small
+				}
+				]
+				
+				% --- Klasse: Buch ---
+				\node[umlclass] (buch) {
+					\centering\textbf{Buch} 
+					\nodepart{second}
+					- isbn: String \\
+					- titel: String \\
+					- autor: String \\
+					- erscheinungsjahr: int \\
+					- /alter: int \\
+					\underline{- gesamtanzahl: int}
+					\nodepart{third}
+					\underline{+ aufnehmen(b: Buch): void} \\
+					\underline{+ entfernen(isbn: String): void} \\
+					\underline{+ suchen(isbn: String): Buch}
+				};
+				
+				% --- Klasse: Lesung ---
+				\node[umlclass, right=3cm of buch] (lesung) {
+					\centering\textbf{Lesung}
+					\nodepart{second}
+					- titel: String \\
+					- veranstaltungsort: String \\
+					- veranstaltungsdatum: Date
+					\nodepart{third}
+					\rule{0pt}{4ex} % Unsichtbarer Platzhalter
+				};
+				
+				% --- Assoziation ---
+				\draw (buch.east) -- 
+				node[above] {\small verwendet\_bei} 
+				node[pos=0.1, above] {\small *} 
+				node[pos=0.9, above] {\small 1..*} 
+				(lesung.west);
+				
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.8cm}
+		
+		\item[\textbf{b)}] \textit{Modellierungsbeispiel:} Von jeder Pflanze werden der Name, die Gattung und die Art des Standortes (Gewächshaus, Freiland oder Tropenhaus) gespeichert. Von jedem/jeder Gärtner*in werden der Name und das Geburtsdatum gespeichert. Jede/r Gärtner*in kann mehrere Pflanzen pflegen, wobei von einer Pflanze nicht ersichtlich ist, wer sie betreut.\\[1em]
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				% Normaler Style für Klassen (3 Fächer)
+				umlclass/.style={
+					rectangle split,
+					rectangle split parts=3, 
+					draw,
+					text width=5cm,
+					align=left,       
+					font=\sffamily\small
+				},
+				% Neuer Style für Enumerations (nur 2 Fächer)
+				umlenum/.style={
+					rectangle split,
+					rectangle split parts=2, 
+					draw,
+					text width=4cm,
+					align=center,     
+					font=\sffamily\small
+				}
+				]
+				
+				% --- Klasse: Gärtner ---
+				\node[umlclass] (gaertner) {
+					\centering\textbf{Gärtner} 
+					\nodepart{second}
+					- name: String \\
+					- geburtsdatum: Date
+					\nodepart{third}
+					\rule{0pt}{3ex} % Unsichtbarer Platzhalter
+				};
+				
+				% --- Klasse: Pflanze ---
+				\node[umlclass, right=4cm of gaertner] (pflanze) {
+					\centering\textbf{Pflanze}
+					\nodepart{second}
+					- name: String \\
+					- gattung: String \\
+					- standort: Standort % Hier referenzieren wir die Enumeration!
+					\nodepart{third}
+					\rule{0pt}{3ex} 
+				};
+				
+				% --- Enumeration: Standort ---
+				% Platzieren wir übersichtlich direkt unter die Pflanze
+				\node[umlenum, below=1.5cm of pflanze] (standort) {
+					$\ll$enumeration$\gg$ \\ \textbf{Standort}
+					\nodepart{second}
+					\raggedright % Text linksbündig für die Liste
+					Gewächshaus \\
+					Freiland \\
+					Tropenhaus \\
+				};
+				
+				% --- Gerichtete Assoziation (Navigierbarkeit) ---
+				% -> sorgt für die Pfeilspitze bei der Pflanze
+				\draw[->] (gaertner.east) -- 
+				node[above] {\small pflegt} 
+				node[pos=0.9, above] {\small *} 
+				(pflanze.west);
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		
+		\textit{Zusatzfragen:} Erläutern Sie alle Notationsmöglichkeiten für eine Assoziation. Was versteht man unter einer Enumeration? Erweitern Sie dazu die Lösung um Annahmen (die nicht aus dem Text hervorgehen), sodass alle für die Erklärung notwendigen Notationsmöglichkeiten ersichtlich sind.
+		
+		\begin{itemize}
+			\item Ein Enumeration ist so etwas wie man es von Java als Enum kennt. Sie verhindert Fehler, da einem Attribut nur genau die Werte zugewisen werden dürfen, die in der Enumeration definiert sind. 
+			\item Notationsmöglichkeiten für eine Assoziation:
+			\item Multiplikation: Gibt an, wie viele Objekte der jeweiligen Klasse an der Beziehung teilnehmen (z.B. 1, *, 0..*, usw.)
+			\item Navigierbarkeit: Sie bestimmt die Zugriffsrichtung. Ein navigierbares Ende wird mit einem Pfeil dargestellt (wie oben, Klasse A kann auf Klasse B zugreifen). Ein nicht-navigierbares Ende wird mit einem Kreuz markiert (Klasse B kann nicht auf Klasse A zugreifen.)
+			\item Name und Leserichtung: DIe Assoziation kann mit einem Namen beschriftet werden. Ein kleines schwarzes Dreieck neben dem Namen gibt die Leserichtung an. 
+			\item Rollen und Sichtbarkeit: An den Enden der Assoziation können Rollennamen stehen, die beschreiben, welche Rolle das Objekt in der Beziehung einnimmt. Diese Rolle können mit Sichtbarkeitsmodifikatoren (+ für public, - für private, \# für protected, ~ für package) versehen werden) 
+			\item Ordnung und Eindeutigkeit: In geschwieften Klammern können Eigenschaften definiert werden, wie z.B. {ordered} (geordnete Menge), {unique} (Menge ohne Duplikate) oder{non-unique} (Multimenge)
+			\item Excklusive Assoziation (XOR): Verbindet man zwei oder mehr Assoziationen mit einer gestrichelten Linie und dem Schlüsselwort {xor}, bedeutet dies, dass zu einem Zeitpunkt für ein Objekt immer nur genau eine dieser Assoziation existieren darf. 
+			\item n-äre Assoziation: Verbindet mehr als zwei Klassen miteinander und wird als großer Raute dargestellt, von dem Linien zu den beteiligten Klassen abgehen. 
+		\end{itemize}
+	\end{itemize}
+	
+	\section{Aufgabe 3: Einleitende Beispiele, Teil 3}
+	
+	\begin{itemize}
+		\item[\textbf{a)}] \textit{Modellierungsbeispiel:} Von jedem Volkshochschulworkshop (WS) werden der Titel und das Datum gespeichert. Jeder WS wird von mehreren Personen besucht, eine Person kann wiederum mehrere WS besuchen. Von jeder Person werden der Name und die E-Mail-Adresse gespeichert. Für jede Teilnahme einer Person an einem Workshop wird das Anmeldedatum gespeichert.\\[1em]
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				umlclass/.style={
+					rectangle split,
+					rectangle split parts=3, 
+					draw,
+					text width=4.5cm,
+					align=left,       
+					font=\sffamily\small
+				}
+				]
+				
+				% --- Klasse: Person ---
+				\node[umlclass] (person) {
+					\centering\textbf{Person} 
+					\nodepart{second}
+					- name: String \\
+					- email: String
+					\nodepart{third}
+					\rule{0pt}{3ex} % Platzhalter für Methoden
+				};
+				
+				% --- Klasse: Workshop (WS) ---
+				\node[umlclass, right=5cm of person] (workshop) {
+					\centering\textbf{Workshop}
+					\nodepart{second}
+					- titel: String \\
+					- datum: Date
+					\nodepart{third}
+					\rule{0pt}{3ex} 
+				};
+				
+				% --- Die normale Assoziation (Linie) ---
+				\draw (person.east) -- 
+				node[above] {\small besucht $\blacktriangleright$} 
+				node[pos=0.1, above] {\small *} 
+				node[pos=0.9, above] {\small *} 
+				coordinate[midway] (mid) % Wir markieren die Mitte für die gestrichelte Linie!
+				(workshop.west);
+				
+				% --- Die Assoziationsklasse (Teilnahme) ---
+				\node[umlclass, above=1.5cm of mid, text width=4cm] (teilnahme) {
+					\centering\textbf{Teilnahme}
+					\nodepart{second}
+					- anmeldedatum: Date
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Gestrichelte Linie ---
+				\draw[dashed] (teilnahme.south) -- (mid);
+				
+			\end{tikzpicture}
+		\end{center}
+		\textit{Zusatzfragen:} Was ist eine Assoziationsklasse? Wann ist es sinnvoll, eine solche einzusetzen? Erklären Sie die Notation. \\ 
+		Eine Assoziationsklasse ist eine Klasse, die direkt an eine Assoziation zwischen zwei anderen Klassen gebunden ist. Sie wird eingesetzt, um Attribute oder Operationen zu modellieren, die weder der einen noch der anderen Klasse zugeordnet sind. (siehe anmeldedatum). 
+		\\
+		Es ist sinnvoll bei n:m Beziehungen, wenn die Verknüpfung eigene Daten erzeugt. Aus Flexibilitätsgründen kann dies auch bei 1:n Beziehungen gut sein. 
+		\\
+		Die Notation ist folgende: Die Form unterscheidet sich nicht zu anderen Klasse, der einzige Unterschied ist die gestrichelte Linie welche zwischen der Verbindung der Hauptklassen befindet. 
+		\vspace{0.8cm}
+		
+		\item[\textbf{b)}] \textit{Modellierungsbeispiel:} Modelliert werden die Patientenbesuche in einer Gruppenpraxis. Von jeder Ärztin werden der Name und die Spezialgebiete gespeichert, von Patienten wird der Name und die Sozialversicherungsnummer gespeichert. Für jeden Patienten, den eine Ärztin behandelt, wird ein separates Behandlungsprotokoll erstellt, in dem die geplante Untersuchungsfrequenz, die Therapiedauer und die Kontrollintervalle gespeichert werden. Immer, wenn ein Patient die Ärztin tatsächlich aufsucht, werden das Besuchsdatum und die Dauer der Konsultation als Besuch notiert. Es gibt für jede Ärztin für jeden Patienten genau ein Behandlungsprotokoll, ein Patient kann aber bei jeder Ärztin beliebig viele Besuche haben. Patienten können Ärzte auch außerhalb des geplanten Behandlungsprotokolls besuchen.
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				umlclass/.style={
+					rectangle split,
+					rectangle split parts=3, 
+					draw,
+					text width=4.5cm,
+					align=left,       
+					font=\sffamily\small
+				}
+				]
+				
+				% --- Klasse: Ärztin ---
+				\node[umlclass] (aerztin) {
+					\centering\textbf{Ärztin} 
+					\nodepart{second}
+					- name: String \\
+					- spezialgebiete: String[*] 
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Klasse: Patient ---
+				\node[umlclass, right=5cm of aerztin] (patient) {
+					\centering\textbf{Patient}
+					\nodepart{second}
+					- name: String \\
+					- svNr: String
+					\nodepart{third}
+					\rule{0pt}{3ex} 
+				};
+				
+				% --- Assoziation für Behandlung (Mitte) ---
+				\draw (aerztin.east) -- 
+				node[above] {\small behandelt $\blacktriangleright$} 
+				node[pos=0.1, above] {\small *} 
+				node[pos=0.9, above] {\small *} 
+				coordinate[midway] (midBehandlung) % Mitte markieren
+				(patient.west);
+				
+				% --- Assoziationsklasse: Behandlungsprotokoll (Oben) ---
+				% Darf laut Text nur 1x pro Ärztin/Patient existieren!
+				\node[umlclass, above=1.5cm of midBehandlung, text width=5cm] (protokoll) {
+					\centering\textbf{Behandlungsprotokoll}
+					\nodepart{second}
+					- geplanteFrequenz: String \\
+					- therapiedauer: int \\
+					- kontrollintervalle: String
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				\draw[dashed] (protokoll.south) -- (midBehandlung);
+				
+				% --- Normale Klasse: Besuch (Unten) ---
+				% Muss eine normale Klasse sein, da es beliebig viele Besuche geben kann!
+				\node[umlclass, below=2cm of midBehandlung] (besuch) {
+					\centering\textbf{Besuch}
+					\nodepart{second}
+					- besuchsdatum: Date \\
+					- dauer: int
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% Verbindungen vom Besuch zur Ärztin und zum Patienten
+				\draw (besuch.north west) -- 
+				node[pos=0.2, right] {\small *} 
+				node[pos=0.9, left] {\small 1} 
+				(aerztin.south);
+				
+				\draw (besuch.north east) -- 
+				node[pos=0.2, left] {\small *} 
+				node[pos=0.9, right] {\small 1} 
+				(patient.south);
+				
+			\end{tikzpicture}
+		\end{center}
+	\end{itemize}
+	
+	\section{Aufgabe 4: Einleitende Beispiele, Teil 4}
+	
+	Modellieren Sie die Sachverhalte als Klassendiagramme und treffen Sie realistische Annahmen wo nötig:
+	
+	\begin{itemize}
+		\item[\textbf{a)}] \textit{Modellierungsbeispiel:} Ein Bauprojekt eines Wohnhauses beinhaltet mehrere Bauabschnitte, jeder Bauabschnitt gehört zu genau einem Bauprojekt. Von jedem Bauprojekt werden der Name des Wohnhauses sowie die Bauprojektnummer gespeichert. Von jedem Bauabschnitt werden die Beschreibung, das vorgesehene Fertigstellungsdatum und die verantwortliche Bauleitung gespeichert. Ein Bauabschnitt kann mehrere Teilabschnitte beinhalten, die selbst wieder Teilabschnitte haben können, ein Teilabschnitt ist Teil höchstens eines Bauabschnitts. Zu jedem Bauabschnitt gehören mehrere Tickets mit Mängellisten, ein Ticket mit einer Mängelliste bezieht sich auf einen Bauabschnitt. Von jedem Ticket wird die Ticketnummer sowie die Liste der Mängel gespeichert.\\[1em]
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				umlclass/.style={
+					rectangle split,
+					rectangle split parts=3, 
+					draw,
+					text width=4.5cm,
+					align=left,       
+					font=\sffamily\small
+				}
+				]
+				
+				% --- Klasse: Bauprojekt ---
+				\node[umlclass] (projekt) {
+					\centering\textbf{Bauprojekt}
+					\nodepart{second}
+					- nameWohnhaus: String \\
+					- projektNr: int
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Klasse: Bauabschnitt ---
+				\node[umlclass, right=4cm of projekt] (abschnitt) {
+					\centering\textbf{Bauabschnitt}
+					\nodepart{second}
+					- beschreibung: String \\
+					- fertigstellungsdatum: Date \\
+					- bauleitung: String
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Klasse: Teilabschnitt ---
+				\node[umlclass, below=2.5cm of abschnitt] (teilabschnitt) {
+					\centering\textbf{Teilabschnitt}
+					\nodepart{second}
+					% Keine Attribute im Text gefordert
+					\rule{0pt}{3ex}
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Klasse: Ticket ---
+				\node[umlclass, above=2.5cm of abschnitt] (ticket) {
+					\centering\textbf{Ticket}
+					\nodepart{second}
+					- ticketNr: int \\
+					- maengelliste: String[*] % Sternchen in Klammern bedeutet Liste
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Verbindungen ---
+				
+				% 1. Komposition (starke Aggregation): Bauprojekt zu Bauabschnitt
+				% Schwarze Raute am Bauprojekt
+				\draw[{Diamond[fill=black, length=4mm, width=3mm]}-] (projekt.east) -- 
+				node[above] {\small beinhaltet} 
+				node[pos=0.1, above] {\small 1} 
+				node[pos=0.9, above] {\small 0..*} 
+				(abschnitt.west);
+				
+				% 2. Aggregation (schwache Aggregation): Bauabschnitt zu Teilabschnitt
+				% Weiße Raute am Bauabschnitt
+				\draw[{Diamond[fill=white, length=4mm, width=3mm]}-] (abschnitt.south) -- 
+				node[pos=0.1, right] {\small 0..1} % "höchstens eines Bauabschnitts"
+				node[pos=0.9, right] {\small *} 
+				(teilabschnitt.north);
+				
+				% 3. Rekursive Aggregation: Teilabschnitt zu sich selbst
+				\draw[{Diamond[fill=white, length=4mm, width=3mm]}-] (teilabschnitt.east) 
+				-- +(2,0) |- +(0,-1.5) -| 
+				node[pos=0.25, right] {\small *} 
+				node[pos=0.75, left] {\small 0..1} 
+				(teilabschnitt.south);
+				
+				% 4. Normale Assoziation: Bauabschnitt zu Ticket
+				\draw (abschnitt.north) -- 
+				node[pos=0.1, right] {\small 1} 
+				node[pos=0.9, right] {\small *} 
+				(ticket.south);
+				
+			\end{tikzpicture}
+		\end{center}
+		
+		\textit{Zusatzfragen:} Beschreiben Sie den Unterschied zwischen starker und schwacher Aggregation. Erklären Sie die Notation.
+		
+		\begin{itemize}
+			\item Eine schwache Aggregation (durchsichtige bzw. weiße Raute) heißt, dass die Teile "unabhängig" von ihrem Ganzen existieren können. Anders: Ein Teil kann ohne den anderen Leben. Ein Teil kann außerdem zu mehreren übergeordneten Objekten gehören, weshalb die Multiplizität auf der Seite des Ganzen größer als 1 sein darf. 
+			\item Eine starke Aggregation (volle bzw. schwarze Raute) heißt, dass eine starke Abhängigkeit der Teile vom zusammengesetzten Objekt herrscht. Ein bestimmtes Teil darf zu einem Zeitpunkt in maximal einem zusammengesetzten Objekt enthalten sein. Außerdem wird bei Löschung des übergeordneten Teils alle anderen, welche existenzabhängigen Teile, mit gelöscht.
+			\item Außerdem gelten immer die Prinzipien der Transitivität (a->b b->c a->c) und der Anti-Symmetrie(a->b aber nicht b->a)
+		
+		\end{itemize}
+		
+		\vspace{0.8cm}
+		
+		\item[\textbf{b)}] \textit{Modellierungsbeispiel:} 7-Kämpferinnen trainieren mit Trainerinnen für bestimmte Disziplinen. Eine 7-Kämpferin wird von mehreren Trainerinnen betreut, aber eine bestimmte 7-Kämpferin kann in einer bestimmten Disziplin nur von (maximal) einer Trainerin trainiert werden. Eine Disziplin kann von mehreren 7-Kämpferinnen ausgeübt werden, die wiederum mehrere Disziplinen trainieren können. Dabei wird jeweils das Von- und das Bis-Datum der Ausübung gespeichert. Von Trainerinnen wird der Name, von 7-Kämpferinnen der Name und das Geburtsdatum gespeichert. Von Disziplinen wird eine Bezeichnung sowie der Trainingsort gespeichert.\\[1em]
+		
+		\begin{center}
+			\begin{tikzpicture}[
+				umlclass/.style={
+					rectangle split,
+					rectangle split parts=3, 
+					draw,
+					text width=4cm,
+					align=left,       
+					font=\sffamily\small
+				},
+				% Neuer Style für die große Raute in der Mitte
+				umldiamond/.style={
+					diamond,
+					draw,
+					aspect=1,
+					minimum size=1.5cm
+				}
+				]
+				
+				% --- Die n-äre Assoziation (Raute in der Mitte) ---
+				\node[umldiamond] (assoc) at (0,0) {};
+				
+				% --- Klasse 1: Trainerin (links) ---
+				\node[umlclass] (trainerin) at (-5,0) {
+					\centering\textbf{Trainerin}
+					\nodepart{second}
+					- name: String
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Klasse 2: Disziplin (rechts) ---
+				\node[umlclass] (disziplin) at (5,0) {
+					\centering\textbf{Disziplin}
+					\nodepart{second}
+					- bezeichnung: String \\
+					- trainingsort: String
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Klasse 3: 7-Kämpferin (unten) ---
+				\node[umlclass] (kaempferin) at (0,-4) {
+					\centering\textbf{7-Kämpferin}
+					\nodepart{second}
+					- name: String \\
+					- geburtsdatum: Date
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Assoziationsklasse: Training (oben) ---
+				\node[umlclass] (training) at (0,3.5) {
+					\centering\textbf{Training}
+					\nodepart{second}
+					- von: Date \\
+					- bis: Date
+					\nodepart{third}
+					\rule{0pt}{3ex}
+				};
+				
+				% --- Die durchgehenden Linien zur Raute ---
+				% Multiplizität 0..1 bei Trainerin (laut Text: maximal eine Trainerin pro Kämpferin & Disziplin)
+				\draw (trainerin.east) -- node[above, pos=0.8] {\small 0..1} (assoc.west);
+				
+				% Multiplizität * bei Disziplin und Kämpferin
+				\draw (disziplin.west) -- node[above, pos=0.8] {\small *} (assoc.east);
+				\draw (kaempferin.north) -- node[right, pos=0.8] {\small *} (assoc.south);
+				
+				% --- Die gestrichelte Linie zur Assoziationsklasse ---
+				\draw[dashed] (training.south) -- (assoc.north);
+				
+			\end{tikzpicture}
+		\end{center}
+		\textit{Zusatzfragen:} Was ist eine n-äre Assoziation und wann wird sie benötigt? Erklären Sie die Notation.
+		\begin{itemize}
+			\item Ein n-äre Assoziation wird dann benötigt, wenn mehrere Klassen (>2) eine Verbindung zueinander haben. Diese Assoziation wird benötigt, wenn kein Informationsverlust entstehen darf. Durch mehreren binäre Beziehung würde ein Informationsverlust entstehen. Die Notation ist eine große weiße Raute, wobei durchgehende Linien abgehen. Die Multiplizität werden an den Enden der Linien notiert. 
+		
+		\end{itemize}
+	\end{itemize}
+	
+	\section{Aufgabe 5: Fehler finden}
+	Gegeben ist folgendes UML Klassendiagramm. Bei der Modellierung sind leider einige Fehler passiert. Finden Sie die Fehler und korrigieren Sie diese im Diagramm.\\[1em]
+	\textit{Hinweis für die Präsentation in der Übung: Zeichnen Sie die Korrekturen direkt in der Angabe ein.}\\[1em]
+	Von Kunstwerken werden der Titel und die Inventarnummer gespeichert. Ein Kunstwerk kann im Laufe der Zeit von mehreren Museen ausgestellt werden, die wiederum mehrere Kunstwerke ausstellen können. Von Museen werden der Name und das Eröffnungsdatum gespeichert. Von jeder Ausstellung eines Kunstwerks in einem Museum werden das Beginn- und das Enddatum gespeichert. Ein Kunstwerk kann in einem Museum mehrmals ausgestellt werden. Es gibt genau zwei verschiedene Arten von Kunstwerken, nämlich Gemälde und Skulpturen. Von Gemälden wird zusätzlich die verwendete Technik gespeichert. Von Skulpturen wird zusätzlich gespeichert, ob sie Personen darstellen oder nicht, und welches Material verwendet wurde. Dabei unterscheidet man die drei Materialien Stein, Holz und Metall. Jede Skulptur hat entweder einen Sockel, von dem die Fläche gespeichert wird, oder eine Hängevorrichtung, von der die Tragfähigkeit und das Gewicht gespeichert werden. Von Künstler*innen werden der Name und die Nationalität gespeichert. Ein*e Künstler*in kann mehrere Kunstwerke schaffen, ein Kunstwerk kann jedoch nur von einer/einem Künstler*in stammen.
+	
+	\vspace{1cm}
+	
+	\begin{center}
+		\begin{tikzpicture}[
+			% Style für die Fehler-Klassen (nur 2 Fächer sichtbar im Screenshot)
+			umlclass/.style={
+				rectangle split,
+				rectangle split parts=2, 
+				draw,
+				text width=3.5cm,
+				align=left,       
+				font=\sffamily\small
+			}
+			]
+			
+			% --- Die fehlerhaften Klassen ---
+			
+			\node[umlclass, text width=4cm] (kunstwerk) at (0,0) {
+				\centering\textbf{Kunstwerk}
+				\nodepart{second}
+				titel: String \\
+				inventarNr: String \\
+				beginn: Date \\
+				ende: Date
+			};
+			
+			\node[umlclass] (museum) at (-6,0) {
+				\centering\textbf{Museum}
+				\nodepart{second}
+				name: String \\
+				offenSeit: Date
+			};
+			
+			\node[umlclass] (kuenstler) at (6,0) {
+				\centering\textbf{Künstler*in}
+				\nodepart{second}
+				name: String \\
+				nation: String
+			};
+			
+			\node[umlclass] (gemaelde) at (-2.5,-4) {
+				\centering\textbf{Gemälde}
+				\nodepart{second}
+				technik: String
+			};
+			
+			\node[umlclass] (skulptur) at (2.5,-4) {
+				\centering\textbf{Skulptur}
+				\nodepart{second}
+				personen: int \\
+				material: String
+			};
+			
+			\node[umlclass, text width=3cm] (sockel) at (8,-2.5) {
+				\centering\textbf{Sockel}
+				\nodepart{second}
+				fläche: double
+			};
+			
+			\node[umlclass, text width=3.5cm] (aufhaengung) at (8,-5.5) {
+				\centering\textbf{Aufhängung}
+				\nodepart{second}
+				tragfähigkeit: double \\
+				gewicht: double
+			};
+			
+			% --- Die fehlerhaften Verbindungen ---
+			
+			% Museum zu Kunstwerk
+			\draw (museum.east) -- 
+			node[below, pos=0.1] {\small *} 
+			node[below, pos=0.9] {\small *} 
+			(kunstwerk.west);
+			
+			% Kunstwerk zu Kuenstler
+			\draw (kunstwerk.east) -- 
+			node[below, pos=0.1] {\small *} 
+			node[below, pos=0.9] {\small *} 
+			(kuenstler.west);
+			
+			% Vererbung (Pfeile mit leeren Dreiecken)
+			\draw[-{Triangle[open, length=4mm, width=4mm]}] (gemaelde.north) -- (kunstwerk.south west);
+			\draw[-{Triangle[open, length=4mm, width=4mm]}] (skulptur.north) -- (kunstwerk.south east);
+			
+			% Aggregation Skulptur zu Sockel
+			\draw[{Diamond[fill=white, length=4mm, width=3mm]}-] (skulptur.east) -- 
+			node[above, pos=0.1] {\small *} 
+			node[above, pos=0.8] {\small 0..1} 
+			(sockel.west);
+			
+			% Aggregation Skulptur zu Aufhaengung
+			\draw[{Diamond[fill=white, length=4mm, width=3mm]}-] (skulptur.east) -- 
+			node[below, pos=0.1] {\small *} 
+			node[below, pos=0.8] {\small 0..1} 
+			(aufhaengung.west);
+			
+		\end{tikzpicture}
+	\end{center}
+	\newpage
+	
+	\section{Aufgabe 6: Klassendiagramm lesen - Wahr oder falsch? }
+	Es ist folgendes UML-Modell gegeben:
+	\vspace{0.5cm}
+	
+	\begin{center}
+		
+			\centering
+			\includegraphics[width=0.7\linewidth]{Diagramme/6.1}
+			
+			\label{fig:6}
+		
+		
+	\end{center}
+	
+	\vspace{0.5cm}
+	
+	
+	
+	% Tabelle für die Wahr/Falsch-Fragen
+	\renewcommand{\arraystretch}{1.2} % Etwas mehr Platz zwischen den Zeilen
+	\begin{longtable}{p{12.5cm} l}
+		\hline
+		Ein Objekt von C kann in Beziehung zu einem Objekt von F stehen, muss aber nicht. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{X Da es eine 1:1 Beziehung ist, muss es eine Beziehung zwischen C und F geben} \\
+		\hline
+		Ein Objekt von A kann direkt auf die Variable $x$ zugreifen. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{A erbt von B. Die Var. x in B ist protected, was bedeutet, dass Unterklassen direkt darauf zugreifen können} \\
+		\hline
+		Ein Objekt von A steht in Beziehung zu zwei Objekten von C und die Beziehung kann von A aus navigiert werden. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{Pfeil zeigt von A nach C, also ist die Bez. von A aus navigierbar. Die Multiplizität ist exakt 2}\\
+		\hline
+		Ein Objekt von A kann mit sich selbst in Beziehung stehen. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{Da A ein abstract von B ist werden alle Eigenschaften von B geerbt}\\
+		\hline
+		Eine Instanz von C kann auf die Variable $y$ zugreifen. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{Da sie in Beziehung stehen und y public ist geht das}\\
+		\hline
+		\multicolumn{2}{c}{} \\ % Leere Zeile für Abstand
+		\hline
+		Ein Objekt von H beinhaltet höchstens zwei Objekte von F. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{X Es wurden die Richtungen vertauscht => F beinhaltet H nicht umgekehrt}\\
+		\hline
+		Ein Objekt von H kann in einem Objekt von F enthalten sein. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{Da F das Ganze ist und H das Teil, ist H in F enthalten}\\
+		\hline
+		Drei Objekte von C stehen mit vier Objekten von D in Beziehung. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{X Da die Multiplizität immer von einem Objekt aus gelesen werden enthält ein Objekt von C exakt 4 Objekte von D}\\
+		\hline
+		Ein Objekt von B steht in Beziehung zu einem oder mehreren Objekten von D. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{Die Multiplizität auf der Seite von D lautete 1..*. Das bedeutet aus Sich von B, dass mindestens 1 oder unendlich viele}\\
+		\hline
+		Ein Objekt von F kann mehrere Objekte von H beinhalten. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{Die Raute liegt bei F (also F das Ganze). Die Multiplizität bei den Teilen H ist *, was für 0..* steht. Ein F kann also mehrere H beinhalten}\\
+		\hline
+		\multicolumn{2}{c}{} \\ % Leere Zeile für Abstand
+		\hline
+		Ein Objekt von B muss in mindestens einem Objekt von D enthalten sein. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{X Falsche Richtung. Es lautet: es muss min. ein Objekt von D in B liegen}\\
+		\hline
+		Wenn eine Instanz von F gelöscht wird, werden alle enthaltenen Instanzen von H gelöscht. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{X da es nur eine schwache Aggregation ist, wird H nicht gelöscht}\\
+		\hline
+		Ein Objekt von F steht in Beziehung zu entweder genau einem Objekt von C oder ein bis drei Objekten von E. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{Das XOR zwingt das Objekt F, sich zu entscheiden. Entweder zu C oder zu E}\\
+		\hline
+		Ein Objekt von D ist in genau einer direkten Instanz von B enthalten. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{X Durch das abstract bei B besitzt, können nie direkte Instanzen gebildet werden.}\\
+		\hline
+		Im System können mehr E als G enthalten sein. & $\square$ richtig \quad $\square$ falsch \\
+		\textit{Da G eine Assoziationsklasse ist, die exakt an der Verbindung zwischen F und E hängt ist das Richtig. Außerdem gibt es die Multiplizität bei F mit *, wobei es Objekte von E geben kann, die zu 0 f-Objekten in Beziehung stehen. Für diese alleinstehende E-Objekte existiert keine Verbindung, deswegen wird dafür auch kein G-Objekt erzeugt => Es kann mehr E als G geben.}\\
+		\hline
+	\end{longtable}
+	
+	
+	
+\end{document}

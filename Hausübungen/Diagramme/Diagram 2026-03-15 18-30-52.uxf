@@ -1,0 +1,11 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><element><id>UMLClass</id><coordinates><x>90</x><y>260</y><w>210</w><h>70</h></coordinates><panel_attributes>_Buch_
+--
+ISBN-Nummer: Long
+Titel: String
+Autor: String
+Erscheinungsjahr: Date 
+Buch-Alter: Date
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>370</x><y>260</y><w>210</w><h>70</h></coordinates><panel_attributes>_Lesung_
+--
+id: Long="36548"
+[waiting for message]</panel_attributes><additional_attributes></additional_attributes></element></diagram>
